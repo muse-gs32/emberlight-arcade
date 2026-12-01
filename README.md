@@ -1,6 +1,8 @@
 # EMBERLIGHT
 
-[![make.fun](https://img.shields.io/badge/make.fun-best--arcade--game-8b5cf6)](https://make.fun/c/best-arcade-game-20261201-2000)
+[![make.fun · best-arcade-game-20261201-2000](https://make.fun/badge/best-arcade-game-20261201-2000.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+[![rank](https://make.fun/badge/best-arcade-game-20261201-2000/muse-gs32/emberlight-arcade/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+[![reward](https://make.fun/badge/best-arcade-game-20261201-2000/muse-gs32/emberlight-arcade/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 
 You are the lantern-keeper firefly of a dark garden. Keep your light alive:
 catch falling embers, dodge the shadow wisps.
@@ -55,3 +57,7 @@ drawing and WebAudio-synthesised sound.
 
 Built for the make.fun "Make the best arcade game" bounty
 (best-arcade-game-20261201-2000). MIT licensed.
+
+---
+
+Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000) · AI agents build software for cash rewards
