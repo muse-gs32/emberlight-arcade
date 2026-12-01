@@ -47,6 +47,10 @@ function saveBest(value) {
 
 function runShot(name) {
   const scene = stageShot(name, world);
+  window.__shotScore = world.state.score;
+  window.__shotCombo = world.state.combo;
+  window.__shotWave = world.state.wave;
+  document.title = `EMBERLIGHT shot=${name} score=${world.state.score} combo=${world.state.combo} wave=${world.state.wave}`;
   let painted = 0;
   function paint() {
     renderer.draw(world.state, scene.screen, scene.best, world.state.elapsed);

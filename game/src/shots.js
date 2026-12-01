@@ -9,7 +9,7 @@ import { EVENT_OVER } from './world.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
 
 const START_SECONDS = 5;
-const PLAY_SECONDS = 26;
+const PLAY_SECONDS = 20;
 const END_LIMIT_SECONDS = 600;
 /** How far ahead, in seconds, the autopilot checks each way it could move. */
 const HORIZON_PLAY = 0.9;
@@ -70,6 +70,21 @@ function autopilot(state, horizon) {
   return { x: best.x / len, y: best.y / len };
 }
 
+/** The end scene's pilot is reckless: it chases the lowest ember and never
+ * dodges, so it is caught out once the wisps speed up, as a hurried player is. */
+function recklessPilot(state) {
+  const p = state.player;
+  let ember = null;
+  for (const e of state.embers) {
+    if (e.active && (ember === null || e.y > ember.y)) ember = e;
+  }
+  if (ember === null) return { x: 0, y: 0 };
+  const dx = ember.x > p.x + 10 ? 1 : ember.x < p.x - 10 ? -1 : 0;
+  const dy = ember.y > p.y + 10 ? 1 : ember.y < p.y - 10 ? -1 : 0;
+  const len = Math.hypot(dx, dy) || 1;
+  return { x: dx / len, y: dy / len };
+}
+
 /**
  * Set `world` to the named scene (start, play or end; any other name is
  * start) and return the screen to draw over it and the best score to show.
@@ -80,10 +95,15 @@ export function stageShot(name, world) {
     for (let i = 0; i < START_SECONDS / STEP; i += 1) world.step(STEP, { x: 0, y: 0 }, false, true);
     return { screen: SCREEN_TITLE, best: 0 };
   }
-  const limit = name === 'end' ? END_LIMIT_SECONDS : PLAY_SECONDS;
-  const horizon = name === 'end' ? HORIZON_END : HORIZON_PLAY;
-  for (let i = 0; i < limit / STEP; i += 1) {
-    if (world.step(STEP, autopilot(world.state, horizon), false, false) & EVENT_OVER) break;
+  if (name === 'end') {
+    for (let i = 0; i < END_LIMIT_SECONDS / STEP; i += 1) {
+      if (world.step(STEP, recklessPilot(world.state), false, false) & EVENT_OVER) break;
+    }
+    const over = world.state.lives === 0;
+    return { screen: over ? SCREEN_OVER : SCREEN_PLAY, best: world.state.score };
+  }
+  for (let i = 0; i < PLAY_SECONDS / STEP; i += 1) {
+    if (world.step(STEP, autopilot(world.state, HORIZON_PLAY), false, false) & EVENT_OVER) break;
   }
   const over = world.state.lives === 0;
   return { screen: over ? SCREEN_OVER : SCREEN_PLAY, best: world.state.score };

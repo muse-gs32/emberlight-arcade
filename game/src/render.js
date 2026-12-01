@@ -260,7 +260,6 @@ export function createRenderer(canvas) {
     }
     // Wave number top right.
     text(waveLabel(state.wave), FIELD.width - 24, 14, 28, PALETTE.text, 'right', '800');
-    text('WAVE', FIELD.width - 24, 46, 14, PALETTE.muted, 'right', '700');
     if (screen === SCREEN_PLAY && state.banner > 0) {
       context.textBaseline = 'alphabetic';
       text(`WAVE ${state.wave}`, FIELD.width / 2, 250, 64, PALETTE.banner, 'center', '800');
@@ -292,7 +291,8 @@ export function createRenderer(canvas) {
     'Catch falling embers to keep your light alive.',
     'Never touch a shadow wisp — each one snuffs a flame.',
     'Embers near a wisp are worth x3. Dash through one for x2.',
-    'Move: arrows / WASD   Dash: Space or click   Pause: P   Mute: M',
+    'Move: arrows / WASD',
+    'Dash: Space or click   Pause: P   Mute: M',
     '',
   ];
   const PAUSED_LINES = ['The garden waits for you.'];
@@ -309,7 +309,7 @@ export function createRenderer(canvas) {
     context.setTransform(view.scale, 0, 0, view.scale, view.x + shakeX * view.scale, view.y + shakeY * view.scale);
     drawField(state, t);
     if (screen === SCREEN_TITLE) {
-      TITLE_LINES[5] = best > 0 ? bestLabel(best) : 'First flight? Your light is ready.';
+      TITLE_LINES[6] = best > 0 ? bestLabel(best) : 'First flight? Your light is ready.';
       drawPanel('EMBERLIGHT', TITLE_LINES, 'Press Space or click to begin', PALETTE.banner);
       return;
     }

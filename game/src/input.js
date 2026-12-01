@@ -31,7 +31,8 @@ export function createInput(canvas) {
       return;
     }
     if (event.code === 'Space') {
-      actions |= ACTION_DASH;
+      // Starts the game from the title / game-over screens and dashes in play.
+      actions |= ACTION_DASH | ACTION_CONFIRM;
       event.preventDefault();
     } else if (event.code === 'Enter') {
       actions |= ACTION_CONFIRM;
